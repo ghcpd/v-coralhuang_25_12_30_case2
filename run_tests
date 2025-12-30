@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+"""Run the repository's verification suite (no third-party deps).
+
+Usage: python run_tests
+"""
+import sys
+import unittest
+
+loader = unittest.TestLoader()
+suite = loader.discover("tests")
+runner = unittest.TextTestRunner(verbosity=2)
+res = runner.run(suite)
+sys.exit(0 if res.wasSuccessful() else 2)

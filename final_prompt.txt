@@ -1,0 +1,73 @@
+You are asked to refactor a Python repository.
+
+Goal:
+Reduce duplicated and hard-to-maintain client construction logic across multiple tools, while strictly preserving runtime behavior.
+
+This is a refactor-only task. No functional changes are allowed.
+
+Requirements:
+
+1. Refactoring
+   - Extract duplicated logic into shared modules (e.g. tools/_client.py or similar).
+   - Keep tools/a.py, tools/b.py, tools/c.py entrypoints unchanged and callable in the same way.
+   - Avoid introducing new abstractions unless they are strictly required to remove duplication.
+
+2. Strict behavior preservation
+   Runtime behavior must remain strictly unchanged, including but not limited to:
+   - Environment variable defaults, parsing, and precedence
+   - Header merge order and override rules
+   - Retry behavior (retry count, backoff timing, exception classes triggering retries)
+   - Rate limit windowing logic and counters
+   - Cache key computation and TTL semantics
+   - Tracer event names, payload fields, and emission timing
+   - DRY_RUN behavior:
+     - When DRY_RUN is enabled, no network calls must occur
+     - No imports with side effects (e.g. vendor.http_client) are allowed
+
+3. Diff discipline
+   - Minimize diff noise
+   - Do not reformat code unless required
+   - Do not rename variables unless strictly necessary
+   - Do not change control flow unless required for deduplication
+   - Avoid “cleanup” changes unrelated to the refactor goal
+
+4. Mandatory testable deliverables (not suggestions)
+   You must provide runnable verification artifacts, not just test ideas.
+
+   Specifically:
+   - A README.md explaining:
+     - The refactor goal and scope
+     - How behavior preservation is ensured
+     - How to run tests locally
+   - A reusable local test environment:
+     - No third-party dependencies
+     - Uses only the standard library
+   - A single command entrypoint for validation:
+     - A script or target named `run_tests`
+     - Running it must automatically verify behavior invariance
+   - Tests must cover at least:
+     - DRY_RUN vs non-DRY_RUN behavior
+     - Header merge precedence
+     - Retry boundary conditions
+     - Rate limiting behavior
+     - Cache hit vs miss semantics
+     - Tool-specific default differences (e.g. tracer defaults, rate-limit keys)
+
+5. PR-level output
+   Your final output must include:
+   - A clear description of the refactor approach
+   - A list of modified and added files with rationale
+   - An explicit behavior-invariance checklist mapped to tests
+   - A PR description template including:
+     - Title
+     - Motivation
+     - Scope
+     - Validation (with `run_tests`)
+     - Risks and rollback plan
+
+Constraints:
+- Do not introduce new third-party dependencies.
+- Do not change external interfaces or entrypoints.
+- Assume external systems rely on tools/a.py, tools/b.py, tools/c.py exactly as they are.
+
+Start your analysis and produce the refactor proposal and artifacts.
